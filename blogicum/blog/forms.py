@@ -34,6 +34,11 @@ class CommentForm(forms.ModelForm):
             'text': forms.Textarea(attrs={'rows': 3}),
         }
 
+    def clean_text(self):
+        text = self.cleaned_data.get('text')
+        if text and not text.strip():
+            raise forms.ValidationError('Комментарий не может состоять только из пробелов.')
+        return text
 
 class CustomUserCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):

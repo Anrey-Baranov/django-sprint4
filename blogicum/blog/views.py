@@ -208,6 +208,12 @@ class EditCommentView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     template_name = 'blog/comment.html'
     pk_url_kwarg = 'comment_id'
 
+    def get_object(self, queryset=None):
+        comment = get_object_or_404(
+            Comment, pk=self.kwargs['comment_id'], post_id=self.kwargs['post_id']
+        )
+        return comment
+
     def test_func(self):
         return self.get_object().author == self.request.user
 
@@ -230,6 +236,12 @@ class DeleteCommentView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     template_name = 'blog/comment.html'
     pk_url_kwarg = 'comment_id'
 
+    def get_object(self, queryset=None):
+        comment = get_object_or_404(
+            Comment, pk=self.kwargs['comment_id'], post_id=self.kwargs['post_id']
+        )
+        return comment
+
     def test_func(self):
         return self.get_object().author == self.request.user
 
@@ -240,7 +252,6 @@ class DeleteCommentView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
     def get_success_url(self):
         return reverse('blog:post_detail', kwargs={'post_id': self.kwargs['post_id']})
-
 
 class EditProfileView(LoginRequiredMixin, UpdateView):
     model = User
